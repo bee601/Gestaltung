@@ -1,0 +1,775 @@
+<title>Gestaltungsregeln Übungskurs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Konzept: Druckbogen. Fortschritt als Farbkontrollstreifen (C M Y plus Überdrucke R G B), Passermarke im Kopf, ein Schritt pro Bildschirm. Mut steckt in der breiten Display-Schrift, alles andere bleibt ruhig. */
+:root {
+  --paper: #F3F4F6;
+  --panel: #FFFFFF;
+  --ink: #13161B;
+  --muted: #58606B;
+  --line: #D3D8DE;
+  --line-strong: #8F98A3;
+  --cyan: #0097D6;
+  --magenta: #D4006C;
+  --yellow: #FFD400;
+  --red: #E5322D;
+  --green: #009A4E;
+  --blue: #3B3FA8;
+  --accent: #D4006C;
+  --on-accent: #FFFFFF;
+  --focus: #1F4FD8;
+  --good: #18794B;
+  --good-bg: #E4F4EB;
+  --bad: #B3261E;
+  --bad-bg: #FBE8E6;
+  --stock: #FFFFFF;
+  --stock-ink: #13161B;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1013;
+    --panel: #171A1F;
+    --ink: #E8EBEE;
+    --muted: #9AA3AE;
+    --line: #2B3038;
+    --line-strong: #5C6672;
+    --cyan: #2DB6F0;
+    --magenta: #FF4F9F;
+    --yellow: #FFD83A;
+    --red: #FF6A62;
+    --green: #2FCB82;
+    --blue: #7C82F0;
+    --accent: #FF4F9F;
+    --on-accent: #14080F;
+    --focus: #8FB4FF;
+    --good: #4CC38A;
+    --good-bg: #12291F;
+    --bad: #FF8A80;
+    --bad-bg: #32181A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1013;
+  --panel: #171A1F;
+  --ink: #E8EBEE;
+  --muted: #9AA3AE;
+  --line: #2B3038;
+  --line-strong: #5C6672;
+  --cyan: #2DB6F0;
+  --magenta: #FF4F9F;
+  --yellow: #FFD83A;
+  --red: #FF6A62;
+  --green: #2FCB82;
+  --blue: #7C82F0;
+  --accent: #FF4F9F;
+  --on-accent: #14080F;
+  --focus: #8FB4FF;
+  --good: #4CC38A;
+  --good-bg: #12291F;
+  --bad: #FF8A80;
+  --bad-bg: #32181A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+}
+.wrap { max-width: 880px; margin: 0 auto; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h2:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mono { font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); line-height: 1.4; }
+
+/* Kopf */
+.hero { display: grid; gap: 1rem; padding-block: 1.25rem 1.5rem; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.reg { position: relative; flex: none; width: 44px; height: 44px; border: 1.5px solid var(--ink); border-radius: 50%; background: radial-gradient(circle, var(--ink) 0 3px, transparent 3.5px); }
+.reg::before, .reg::after { content: ""; position: absolute; background: var(--ink); }
+.reg::before { left: 50%; top: -9px; bottom: -9px; width: 1.5px; transform: translateX(-50%); }
+.reg::after { top: 50%; left: -9px; right: -9px; height: 1.5px; transform: translateY(-50%); }
+h1 { font-weight: 800; font-stretch: 115%; font-size: clamp(2.3rem, 10.5vw, 4.75rem); line-height: .98; letter-spacing: -.02em; hyphens: manual; overflow-wrap: anywhere; }
+.lede { font-size: 1.25rem; max-width: 30em; color: var(--muted); }
+
+/* Farbkontrollstreifen */
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: 26px; }
+.strip .sw { border: 1.5px solid var(--line-strong); background: transparent; }
+.strip .sw.on { background: var(--c); border-color: var(--c); }
+.strip-cap { margin-top: .5rem; }
+
+/* Modulkarten */
+.cards { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.card { height: 100%; display: flex; flex-direction: column; gap: .5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem; text-decoration: none; color: inherit; transition: border-color .15s; }
+.card:hover { border-color: var(--ink); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.sw-mark { width: 28px; height: 28px; background: var(--c); }
+.card h3 { font-weight: 800; font-stretch: 112%; font-size: 1.375rem; line-height: 1.15; }
+.card p { color: var(--muted); }
+.card .mono { margin-top: auto; padding-top: .5rem; }
+.status { font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); }
+.status.ok { color: var(--good); }
+.exam { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 12px; padding: 1.25rem; background: var(--ink); color: var(--paper); border-radius: 4px; text-decoration: none; }
+.exam h3 { font-weight: 800; font-stretch: 115%; font-size: 1.5rem; line-height: 1.1; }
+.exam .go { font-weight: 700; font-stretch: 110%; text-decoration: underline; text-underline-offset: 4px; }
+.exam .mono { color: inherit; opacity: .75; margin-top: .25rem; display: block; }
+.foot { margin-top: 2.5rem; display: grid; gap: .25rem; }
+.linkbtn { font: inherit; font-size: .9375rem; background: none; border: 0; padding: .5rem .75rem .5rem 0; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Schritte */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .25rem .9rem; }
+.back { font-weight: 600; text-decoration: none; padding: .6rem .9rem .6rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+.back:hover { text-decoration: underline; }
+.steps { display: flex; gap: 4px; }
+.steps i { flex: 1; height: 6px; background: var(--line); }
+.steps i.done { background: var(--sw); }
+.steps i.now { background: var(--ink); }
+.step { display: grid; gap: 1.1rem; padding-block: 1.5rem 1rem; max-width: 720px; }
+.step h2 { font-weight: 800; font-stretch: 112%; font-size: clamp(1.75rem, 6.5vw, 2.6rem); line-height: 1.08; letter-spacing: -.01em; }
+.step h2.q { font-size: clamp(1.4rem, 5vw, 1.9rem); font-stretch: 100%; line-height: 1.2; }
+.lead { font-size: 1.25rem; line-height: 1.5; max-width: 34em; }
+.merke { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; padding: .9rem 1rem; border-radius: 3px; background: color-mix(in srgb, var(--yellow) 30%, var(--panel)); max-width: 34em; }
+.merke .mono { color: var(--ink); font-weight: 500; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; padding-top: .5rem; }
+.btn { font: inherit; font-weight: 700; font-stretch: 110%; background: var(--accent); color: var(--on-accent); border: 1.5px solid var(--accent); padding: .8rem 1.4rem; min-height: 50px; border-radius: 3px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.sub { font-weight: 700; font-stretch: 108%; font-size: 1.125rem; }
+
+/* Quiz */
+.opts { display: grid; gap: .6rem; }
+.opt { display: flex; gap: .9rem; align-items: flex-start; text-align: left; width: 100%; font: inherit; background: var(--panel); color: var(--ink); border: 1.5px solid var(--line-strong); border-radius: 4px; padding: .9rem 1rem; min-height: 56px; cursor: pointer; }
+.opts:not([data-locked]) .opt:hover { border-color: var(--ink); }
+.opts[data-locked] .opt { cursor: default; }
+.opt .key { font-family: var(--font-mono); font-weight: 500; color: var(--muted); flex: none; width: 1.3em; }
+.opt.right { border-color: var(--good); background: var(--good-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.fb { display: none; }
+.fb.show { display: grid; gap: .25rem; padding: 1rem; border-radius: 4px; }
+.fb.good { background: var(--good-bg); }
+.fb.bad { background: var(--bad-bg); }
+.fb strong { color: var(--good); }
+.fb.bad strong { color: var(--bad); }
+.score { font-weight: 800; font-stretch: 125%; font-size: clamp(3.5rem, 18vw, 6.5rem); line-height: 1; }
+.score span { color: var(--muted); }
+.review { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.review li { display: grid; gap: .25rem; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .85rem 1rem; }
+.review a { text-underline-offset: 3px; }
+
+/* Demos */
+.demo { display: grid; gap: 1rem; }
+.demo-note { color: var(--muted); font-size: .9375rem; min-height: 3.2em; max-width: 34em; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tab { font: inherit; font-size: .9375rem; font-weight: 600; background: transparent; color: var(--ink); border: 1.5px solid var(--line-strong); border-radius: 3px; padding: .5rem .95rem; min-height: 44px; cursor: pointer; }
+.tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ctl { display: grid; gap: .25rem; }
+.ctl label, .pair label { font-weight: 600; font-size: .9375rem; }
+output { font-family: var(--font-mono); }
+input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { font-family: var(--font-mono); font-size: .8125rem; padding: .25rem .6rem; border-radius: 3px; border: 1.5px solid var(--line-strong); color: var(--muted); }
+.chip.ok { color: var(--good); border-color: var(--good); background: var(--good-bg); }
+.chip.no { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
+
+/* Demo: Seitenaufbau */
+.satz-wrap { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+.page { position: relative; flex: none; width: min(100%, 200px); aspect-ratio: 210 / 297; background: var(--stock); border: 1px solid var(--line-strong); }
+.area { position: absolute; inset: 9% 15% 18% 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+.col { background-image: repeating-linear-gradient(to bottom, #8F98A3 0 2px, transparent 2px 7px); }
+.lbl { display: none; position: absolute; font-family: var(--font-mono); font-size: 10px; color: var(--stock-ink); line-height: 1; }
+.lbl.kopf { top: 3%; left: 0; right: 0; text-align: center; }
+.lbl.fuss { bottom: 7%; left: 0; right: 0; text-align: center; }
+.lbl.innen { left: 2px; top: 30%; writing-mode: vertical-rl; transform: rotate(180deg); }
+.lbl.aussen { right: 6px; top: 30%; writing-mode: vertical-rl; }
+.satz[data-view="stege"] .lbl { display: block; }
+.satz[data-view="stege"] .page { background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--magenta) 50%, transparent) 0 1.5px, transparent 1.5px 6px); }
+.satz[data-view="stege"] .area { background: var(--stock); }
+.satz[data-view="satz"] .area { background: color-mix(in srgb, var(--cyan) 28%, var(--stock)); outline: 2px solid var(--cyan); }
+.satz[data-view="raster"] .col { background-color: color-mix(in srgb, var(--cyan) 30%, transparent); outline: 1.5px solid var(--cyan); }
+.satz .demo-note { flex: 1 1 14rem; }
+
+/* Demo: Hierarchie */
+.poster { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.25rem; display: grid; gap: .6rem; max-width: 34rem; }
+.poster p { font-size: 1rem; font-weight: 400; line-height: 1.3; }
+.hier[data-size="1"] .p-h { font-size: 2.1rem; line-height: 1.05; }
+.hier[data-size="1"] .p-s { font-size: 1.25rem; }
+.hier[data-size="1"] .p-i { font-size: .8125rem; }
+.hier[data-bold="1"] .p-h { font-weight: 800; font-stretch: 115%; }
+.hier[data-bold="1"] .p-s { font-weight: 600; }
+.hier[data-color="1"] .p-h { color: var(--accent); }
+.hier[data-color="1"] .p-t, .hier[data-color="1"] .p-i { color: var(--muted); }
+
+/* Demo: Nähe */
+.dots { display: grid; grid-template-columns: repeat(6, 12px); column-gap: var(--cg, 8px); row-gap: var(--rg, 20px); width: fit-content; max-width: 100%; padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+.dots span { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+
+/* Demo: Typografie */
+.specimen { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1rem; overflow: hidden; }
+.specimen p { font-size: 15px; max-width: 100%; }
+
+/* Demo: Kontrast */
+.pair { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+.pair input[type="color"] { width: 56px; height: 44px; padding: 2px; border: 1.5px solid var(--line-strong); border-radius: 3px; background: var(--panel); cursor: pointer; }
+.sample { display: grid; gap: .25rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 4px; max-width: 34rem; }
+.sample strong { font-size: 1.5rem; font-weight: 800; font-stretch: 112%; line-height: 1.15; }
+.big-num { font-weight: 800; font-stretch: 120%; font-size: clamp(2rem, 9vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* Demo: Beschnitt */
+.bleed-views { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.bleed-views figure { margin: 0; display: grid; gap: .5rem; }
+.bleed-views figcaption { font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); }
+.sheetwrap { position: relative; width: 210px; height: 270px; background: var(--stock); outline: 1px solid var(--line-strong); }
+.sheetwrap .rect, .piece .rect { position: absolute; width: calc(150px + 2 * var(--b)); height: calc(210px + 2 * var(--b)); background: var(--magenta); }
+.sheetwrap .rect { left: calc(30px - var(--b)); top: calc(30px - var(--b)); }
+.piece { position: relative; width: 150px; height: 210px; overflow: hidden; background: var(--stock); outline: 1px solid var(--line-strong); }
+.piece .rect { left: calc(-1 * var(--b) - 6px); top: calc(-1 * var(--b) - 6px); }
+.art { position: absolute; inset: 0; padding: calc(var(--b) + 14px) calc(var(--b) + 12px); color: var(--on-accent); font-weight: 800; font-stretch: 115%; font-size: 1.5rem; line-height: 1; }
+.trimline { position: absolute; left: 30px; top: 30px; width: 150px; height: 210px; outline: 1px dashed var(--on-accent); }
+.marks { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--stock-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<div class="wrap">
+  <main id="app"></main>
+  <noscript><p class="lead">Dieser Kurs braucht JavaScript, um Karten und Quiz anzuzeigen.</p></noscript>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var app = $('#app');
+  var esc = function (s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  };
+  var shuffle = function (a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  };
+  var chip = function (el, r) { el.className = 'chip ' + r[0]; el.textContent = r[1]; };
+
+  /* Fortschritt (nur Komfort, darf fehlen) */
+  var KEY = 'gestaltungsregeln-kurs-v1';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  var P = load();
+  if (!P || typeof P !== 'object') P = {};
+  if (!P.mods || typeof P.mods !== 'object') P.mods = {};
+
+  /* Inhalte */
+  var MODS = [
+    {
+      id: 'layout', title: 'Layout & Raster', sw: '--cyan', intro: 'Wo steht was, und warum genau dort?',
+      lessons: [
+        { h: 'Satzspiegel', p: 'Der Bereich einer Seite, der Text und Bilder trägt. Rundherum liegen die Stege.', k: 'Stege: Kopf, Fuß, Innen, Außen.' },
+        { h: 'Raster', p: 'Ein unsichtbares Gerüst aus Spalten und Abständen. Alle Elemente hängen an denselben Linien.', k: 'Raster schafft Ordnung und Wiedererkennung.' },
+        { h: 'Weißraum', p: 'Leerer Raum gruppiert, beruhigt und lenkt den Blick. Er ist ein Gestaltungsmittel, kein Platzverschwender.', k: 'Mehr Luft wirkt meist hochwertiger.' },
+        { h: 'Proportion', p: 'Goldener Schnitt: etwa 1 : 1,618, also ungefähr 62 zu 38. Drittelregel: Wichtiges auf die Schnittpunkte der Drittellinien legen.', k: 'DIN A hat 1 : 1,414. Das ist nicht der goldene Schnitt.' }
+      ],
+      demo: 'satz',
+      qs: [
+        { q: 'Wie heißt der bedruckte Bereich einer Seite ohne die Ränder?', a: ['Satzspiegel', 'Beschnitt', 'Raster', 'Passer'], c: 0, e: 'Der Satzspiegel trägt Text und Bilder. Die Ränder rundherum heißen Stege.' },
+        { q: 'Wie heißt der Rand an der Bundseite, also zur Buchmitte hin?', a: ['Innensteg', 'Außensteg', 'Kopfsteg', 'Fußsteg'], c: 0, e: 'Der Innensteg liegt zur Buchmitte und ist meist der schmalste Steg.' },
+        { q: 'Welches Teilungsverhältnis hat der goldene Schnitt ungefähr?', a: ['1 : 1,618', '1 : 1,414', '1 : 2', '1 : 1,25'], c: 0, e: '1 : 1,414 ist das Format der DIN-A-Reihe, nicht der goldene Schnitt.' },
+        { q: 'Wozu dient ein Raster im Layout?', a: ['Es gibt Elementen feste Positionen und schafft Ordnung.', 'Es erhöht die Druckauflösung.', 'Es wandelt RGB in CMYK um.', 'Es ersetzt den Beschnitt.'], c: 0, e: 'Ein Raster ist das Ordnungssystem einer Seite. Mit Auflösung oder Farbe hat es nichts zu tun.' }
+      ]
+    },
+    {
+      id: 'hierarchie', title: 'Hierarchie & Kontrast', sw: '--magenta', intro: 'Was fällt zuerst auf, und was danach?',
+      lessons: [
+        { h: 'Ebenen', p: 'Headline, Subline, Fließtext, Bildunterschrift. Jede Ebene sieht anders aus, damit man sofort versteht, was wichtig ist.', k: 'Das Wichtigste fällt zuerst auf.' },
+        { h: 'Mittel der Abstufung', p: 'Größe, Schriftschnitt, Farbe und Position. Oft reicht ein Mittel. Drei auf einmal wirken schnell laut.', k: 'Weniger Mittel, klarere Hierarchie.' },
+        { h: 'Itten: sieben Kontraste', p: 'Farbe-an-sich, Hell-Dunkel, Kalt-Warm, Komplementär, Simultan, Qualität und Quantität.', k: 'Komplementär: Gegenfarben im Farbkreis, zum Beispiel Rot und Grün.' },
+        { h: 'Wiederholung', p: 'Gleiche Elemente sehen gleich aus und stehen am gleichen Ort. Das macht ein Layout lesbar und wiedererkennbar.', k: 'Wiederholung schafft Einheit.' }
+      ],
+      demo: 'hier',
+      qs: [
+        { q: 'Rot und Grün liegen im Farbkreis gegenüber. Wie heißt dieser Kontrast?', a: ['Komplementärkontrast', 'Hell-Dunkel-Kontrast', 'Quantitätskontrast', 'Kalt-Warm-Kontrast'], c: 0, e: 'Gegenfarben im Farbkreis bilden den Komplementärkontrast.' },
+        { q: 'Schwarzer Text auf weißem Papier nutzt vor allem welchen Kontrast?', a: ['Hell-Dunkel-Kontrast', 'Simultankontrast', 'Qualitätskontrast', 'Quantitätskontrast'], c: 0, e: 'Der Unterschied zwischen sehr hell und sehr dunkel ist der Hell-Dunkel-Kontrast.' },
+        { q: 'Eine kleine Farbfläche steht neben einer sehr großen. Welcher Kontrast beschreibt das Größenverhältnis?', a: ['Quantitätskontrast', 'Komplementärkontrast', 'Farbe-an-sich-Kontrast', 'Kalt-Warm-Kontrast'], c: 0, e: 'Der Quantitätskontrast betrifft das Mengenverhältnis der Farbflächen.' },
+        { q: 'Was gehört in einem Layout an die Spitze der Hierarchie?', a: ['Das Wichtigste, das zuerst auffallen soll', 'Immer das Logo', 'Immer das größte Bild', 'Das Impressum'], c: 0, e: 'Die Hierarchie folgt der Wichtigkeit der Inhalte, nicht einer festen Vorgabe.' }
+      ]
+    },
+    {
+      id: 'gestalt', title: 'Gestaltgesetze', sw: '--yellow', intro: 'Wie das Auge ordnet, bevor wir denken.',
+      lessons: [
+        { h: 'Nähe', p: 'Was nah beieinander steht, gehört zusammen. Das Auge gruppiert nach Abstand.', k: 'Zusammengehörendes eng setzen, Fremdes trennen.' },
+        { h: 'Ähnlichkeit', p: 'Gleiche Form, Farbe oder Größe bildet eine Gruppe, auch über Abstände hinweg.', k: 'Gleiches Aussehen bedeutet gleiche Funktion.' },
+        { h: 'Geschlossenheit', p: 'Das Auge ergänzt Lücken und sieht eine ganze Form. Viele Logos nutzen das.', k: 'Eine unterbrochene Kontur wird als Form gelesen.' },
+        { h: 'Kontinuität und Figur-Grund', p: 'Das Auge folgt Linien und Richtungen. Außerdem trennen wir Vordergrund (Figur) von Hintergrund (Grund).', k: 'Kippbilder spielen mit Figur und Grund.' }
+      ],
+      demo: 'nahe',
+      qs: [
+        { q: 'Punkte stehen eng zusammen und wirken wie eine Gruppe. Welches Gesetz greift?', a: ['Nähe', 'Ähnlichkeit', 'Kontinuität', 'Figur-Grund'], c: 0, e: 'Das Gesetz der Nähe: Der Abstand bestimmt die Gruppe.' },
+        { q: 'Ein Kreis aus kurzen Strichen wird trotz Lücken als Kreis gesehen. Welches Gesetz?', a: ['Geschlossenheit', 'Nähe', 'Ähnlichkeit', 'Figur-Grund'], c: 0, e: 'Das Auge schließt die Lücken. Das ist das Gesetz der Geschlossenheit.' },
+        { q: 'Rote und blaue Quadrate stehen durcheinander. Du siehst trotzdem rote und blaue Gruppen. Welches Gesetz?', a: ['Ähnlichkeit', 'Nähe', 'Geschlossenheit', 'Kontinuität'], c: 0, e: 'Gleiche Farbe verbindet. Das ist das Gesetz der Ähnlichkeit.' },
+        { q: 'Die Rubinsche Vase zeigt je nach Blick eine Vase oder zwei Gesichter. Welches Prinzip?', a: ['Figur-Grund', 'Nähe', 'Kontinuität', 'Ähnlichkeit'], c: 0, e: 'Wechselt der Blick, wechseln Figur und Grund. Das ist ein Kippbild.' }
+      ]
+    },
+    {
+      id: 'typo', title: 'Typografie', sw: '--red', intro: 'Lesbar, ruhig, passend.',
+      lessons: [
+        { h: 'Schriftklassen', p: 'Antiqua hat Serifen, Grotesk hat keine, Egyptienne hat betonte Serifen. Dazu kommen Schreibschriften und gebrochene Schriften. Die DIN 16518 unterscheidet elf Gruppen.', k: 'Garamond: Renaissance. Bodoni: klassizistisch. Helvetica: serifenlos.' },
+        { h: 'Lesbarkeit', p: 'Für Fließtext: etwa 45 bis 75 Zeichen pro Zeile und ein Zeilenabstand von ungefähr 120 bis 140 Prozent der Schriftgröße.', k: 'Höchstens zwei Schriftfamilien mischen.' },
+        { h: 'Feinheiten', p: 'Kerning ändert den Abstand einzelner Buchstabenpaare. Tracking ändert die Laufweite über viele Zeichen. Der Durchschuss ist der Zusatz zwischen den Zeilen.', k: 'Zeilenabstand = Schriftgrad + Durchschuss.' },
+        { h: 'Mikro und Makro', p: 'Mikrotypografie betrifft Zeichen, Wörter und Zeilen. Makrotypografie betrifft die Seite: Format, Raster, Satzspiegel.', k: 'Der Satzspiegel gehört zur Makrotypografie.' }
+      ],
+      demo: 'typo',
+      qs: [
+        { q: 'Wie viele Zeichen pro Zeile lesen sich im Fließtext gut?', a: ['45 bis 75', '10 bis 20', '100 bis 130', '150 oder mehr'], c: 0, e: 'Kürzer zerhackt den Text, länger macht den Zeilensprung unsicher.' },
+        { q: 'Was verändert Kerning?', a: ['Den Abstand einzelner Buchstabenpaare', 'Den Abstand aller Zeichen einer Zeile gleichmäßig', 'Die Schriftgröße', 'Den Zeilenabstand'], c: 0, e: 'Der gleichmäßige Abstand über viele Zeichen heißt Tracking oder Laufweite.' },
+        { q: 'Welche Schrift gehört zur serifenlosen Linear-Antiqua?', a: ['Helvetica', 'Garamond', 'Bodoni', 'Rockwell'], c: 0, e: 'Garamond ist eine Renaissance-Antiqua, Bodoni klassizistisch und Rockwell serifenbetont.' },
+        { q: 'Zu welchem Bereich gehören Satzspiegel und Raster?', a: ['Makrotypografie', 'Mikrotypografie', 'Farbmanagement', 'Reprografie'], c: 0, e: 'Alles, was die ganze Seite ordnet, zählt zur Makrotypografie.' }
+      ]
+    },
+    {
+      id: 'farbe', title: 'Farbe', sw: '--green', intro: 'Bildschirm, Papier und Kontrast.',
+      lessons: [
+        { h: 'RGB', p: 'Additive Mischung: Licht kommt zusammen. Rot, Grün und Blau ergeben in voller Stärke Weiß. Gedacht für Bildschirme.', k: 'Screen = RGB.' },
+        { h: 'CMYK', p: 'Subtraktive Mischung: Farbe auf Papier schluckt Licht. Cyan, Magenta, Yellow und K für Key, also Schwarz.', k: 'Der CMYK-Farbraum ist kleiner als der von RGB.' },
+        { h: 'Sonderfarben', p: 'Pantone und HKS sind fertig angemischte Druckfarben. Sie treffen einen Ton genau, auch dort, wo CMYK nicht hinkommt.', k: 'Gut für Hausfarben und Metallics.' },
+        { h: 'Kontrast und Lesbarkeit', p: 'WCAG AA verlangt für normalen Text mindestens 4,5 : 1. Für große Schrift genügen 3 : 1. Farbe allein sollte keine Information tragen.', k: 'Immer prüfen, nicht schätzen.' }
+      ],
+      demo: 'kontrast',
+      qs: [
+        { q: 'Wofür steht das K in CMYK?', a: ['Key, also Schwarz', 'Kontrast', 'Kalt', 'Klarheit'], c: 0, e: 'K steht für Key, die Schlüsselfarbe Schwarz. Sie steuert Zeichnung und Tiefe.' },
+        { q: 'Welches Farbmodell nutzt du für Inhalte, die am Bildschirm erscheinen?', a: ['RGB', 'CMYK', 'Pantone', 'Graustufen'], c: 0, e: 'Bildschirme leuchten und mischen additiv. Dafür gilt RGB.' },
+        { q: 'Was ergibt eine additive Mischung aus Rot, Grün und Blau in voller Stärke?', a: ['Weiß', 'Schwarz', 'Grau', 'Braun'], c: 0, e: 'Licht addiert sich. Alles zusammen ergibt Weiß.' },
+        { q: 'Welchen Mindestkontrast verlangt WCAG AA für normalen Text?', a: ['4,5 : 1', '3 : 1', '7 : 1', '1,5 : 1'], c: 0, e: '3 : 1 gilt nur für große Schrift, 7 : 1 ist die Stufe AAA. Für normalen Text unter AA sind es 4,5 : 1.' }
+      ]
+    },
+    {
+      id: 'technik', title: 'Druck & Web', sw: '--blue', intro: 'Auflösung, Beschnitt, Formate.',
+      lessons: [
+        { h: 'Auflösung', p: 'Fotos im Druck brauchen etwa 300 ppi in der Endgröße. Am Bildschirm gilt 72 ppi als Faustwert, hochauflösende Displays brauchen doppelt so viele Pixel.', k: 'Hochskalieren macht ein Bild nicht schärfer.' },
+        { h: 'Beschnitt', p: 'Reicht ein Element bis an den Rand, braucht es 3 mm Zugabe über das Endformat hinaus. So blitzt beim Schneiden kein Papier auf.', k: 'Randabfallend = 3 mm Beschnitt.' },
+        { h: 'Marken', p: 'Schnittmarken zeigen das Endformat. Passermarken prüfen, ob die Farben deckungsgleich liegen. Der Farbkontrollstreifen zeigt die Druckqualität.', k: 'Schnitt, Passer, Farbstreifen: drei Marken, drei Aufgaben.' },
+        { h: 'Formate', p: 'JPEG: Fotos, verlustbehaftet. PNG: verlustfrei mit Transparenz. SVG: Vektor, skaliert ohne Verlust. PDF/X: Druckdaten.', k: 'Web: relative Einheiten und Breakpoints für responsive Layouts.' }
+      ],
+      demo: 'bleed',
+      qs: [
+        { q: 'Welche Auflösung brauchen Fotos im Druck in Endgröße?', a: ['300 ppi', '72 ppi', '36 ppi', '1 200 ppi'], c: 0, e: '72 ppi reicht für Bildschirme. Fotos im Druck brauchen etwa 300 ppi.' },
+        { q: 'Wie viel Beschnitt gibst du üblicherweise zu randabfallenden Elementen?', a: ['3 mm', '0,3 mm', '10 mm', '1 mm'], c: 0, e: '3 mm sind der Standard. Weniger riskiert weiße Ränder.' },
+        { q: 'Was zeigen Schnittmarken?', a: ['Das Endformat, an dem geschnitten wird', 'Die Druckreihenfolge der Farben', 'Die Auflösung der Bilder', 'Die Farbigkeit der Seite'], c: 0, e: 'Schnittmarken liegen außerhalb des Endformats und zeigen die Schnittkante.' },
+        { q: 'Welches Format ist ein Vektorformat für Logos im Web?', a: ['SVG', 'JPEG', 'PNG', 'GIF'], c: 0, e: 'SVG besteht aus Formen statt Pixeln und skaliert ohne Verlust.' }
+      ]
+    }
+  ];
+
+  /* Demos */
+  var DEMOS = {
+    satz: {
+      title: 'Seitenaufbau erkunden', hint: 'Tippe die drei Ansichten durch.',
+      html: '<div class="demo satz" data-view="stege">' +
+        '<div class="tabs" role="group" aria-label="Ansicht">' +
+        '<button class="tab" data-v="stege" aria-pressed="true">Stege</button>' +
+        '<button class="tab" data-v="satz" aria-pressed="false">Satzspiegel</button>' +
+        '<button class="tab" data-v="raster" aria-pressed="false">Raster</button></div>' +
+        '<div class="satz-wrap"><div class="page" aria-hidden="true">' +
+        '<span class="lbl kopf">Kopfsteg</span><span class="lbl fuss">Fußsteg</span><span class="lbl innen">Innensteg</span><span class="lbl aussen">Außensteg</span>' +
+        '<div class="area"><div class="col"></div><div class="col"></div></div></div>' +
+        '<p class="demo-note" id="satz-note" aria-live="polite"></p></div></div>',
+      init: function (root) {
+        var el = $('.satz', root), note = $('#satz-note', root);
+        var T = {
+          stege: 'Stege sind die Ränder zwischen Satzspiegel und Seitenkante: Kopf, Fuß, Innen (zur Bundseite) und Außen. Innen ist meist am schmalsten, Fuß am breitesten.',
+          satz: 'Der Satzspiegel trägt Text und Bilder. Er ist die Fläche innerhalb der Stege.',
+          raster: 'Das Raster teilt den Satzspiegel in Spalten mit festem Zwischenraum. Alle Elemente richten sich daran aus.'
+        };
+        var set = function (v) {
+          el.dataset.view = v;
+          $$('.tab', root).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+          note.textContent = T[v];
+        };
+        $$('.tab', root).forEach(function (b) { b.onclick = function () { set(b.dataset.v); }; });
+        set('stege');
+      }
+    },
+    hier: {
+      title: 'Hierarchie bauen', hint: 'Schalte die Mittel einzeln ein und achte auf deinen Blick.',
+      html: '<div class="demo hier" data-size="0" data-bold="0" data-color="0">' +
+        '<div class="tabs" role="group" aria-label="Mittel">' +
+        '<button class="tab" data-k="size" aria-pressed="false">Größe</button>' +
+        '<button class="tab" data-k="bold" aria-pressed="false">Stärke</button>' +
+        '<button class="tab" data-k="color" aria-pressed="false">Farbe</button></div>' +
+        '<div class="poster">' +
+        '<p class="p-h">Siebdruck-Werkstatt</p>' +
+        '<p class="p-s">Offener Workshop für Einsteiger</p>' +
+        '<p class="p-t">Wir drucken gemeinsam Plakate auf Papier und Stoff. Material ist vor Ort.</p>' +
+        '<p class="p-i">Sa, 13. März · 10–16 Uhr · Anmeldung bis Freitag</p></div>' +
+        '<p class="demo-note" id="hier-note" aria-live="polite"></p></div>',
+      init: function (root) {
+        var el = $('.hier', root), note = $('#hier-note', root);
+        var N = [
+          'Alles sieht gleich aus. Das Auge weiß nicht, wo es anfangen soll.',
+          'Schon besser. Ein Mittel reicht oft.',
+          'Klar gestuft. So liest man von oben nach unten.',
+          'Sehr deutlich. Prüfe, ob es nicht zu laut wirkt.'
+        ];
+        var upd = function () {
+          var n = ['size', 'bold', 'color'].filter(function (k) { return el.dataset[k] === '1'; }).length;
+          note.textContent = N[n];
+        };
+        $$('.tab', root).forEach(function (b) {
+          b.onclick = function () {
+            var k = b.dataset.k, on = el.dataset[k] === '1' ? '0' : '1';
+            el.dataset[k] = on;
+            b.setAttribute('aria-pressed', String(on === '1'));
+            upd();
+          };
+        });
+        upd();
+      }
+    },
+    nahe: {
+      title: 'Nähe testen', hint: 'Schiebe den Regler und achte auf die Gruppen.',
+      html: '<div class="demo">' +
+        '<div class="dots" id="dots" aria-hidden="true"></div>' +
+        '<div class="ctl"><label for="gap">Abstand zwischen den Spalten: <output id="gap-out">8</output> px</label>' +
+        '<input type="range" id="gap" min="4" max="40" value="8" step="1"></div>' +
+        '<p class="demo-note" id="nahe-note" aria-live="polite"></p></div>',
+      init: function (root) {
+        var box = $('#dots', root), r = $('#gap', root), out = $('#gap-out', root), note = $('#nahe-note', root);
+        var RG = 20, i, h = '';
+        for (i = 0; i < 30; i++) h += '<span></span>';
+        box.innerHTML = h;
+        box.style.setProperty('--rg', RG + 'px');
+        var upd = function () {
+          var v = +r.value;
+          box.style.setProperty('--cg', v + 'px');
+          out.textContent = v;
+          note.textContent = v < RG - 4 ? 'Du siehst Zeilen. Die Punkte stehen waagerecht näher beieinander.'
+            : v > RG + 4 ? 'Du siehst Spalten. Jetzt stehen sie senkrecht näher beieinander.'
+            : 'Fast gleiche Abstände in beide Richtungen. Das Auge findet keine Gruppen.';
+        };
+        r.oninput = upd;
+        upd();
+      }
+    },
+    typo: {
+      title: 'Lesbarkeit einstellen', hint: 'Stelle Zeilenlänge und Zeilenabstand ein. Die Hinweise zeigen dir den Zielbereich.',
+      html: '<div class="demo">' +
+        '<div class="ctl"><label for="measure">Zeilenlänge: <output id="m-out">60</output> Zeichen</label>' +
+        '<input type="range" id="measure" min="20" max="110" value="60" step="1"></div>' +
+        '<div class="ctl"><label for="lead">Zeilenabstand: <output id="l-out">130</output> %</label>' +
+        '<input type="range" id="lead" min="100" max="200" value="130" step="5"></div>' +
+        '<div class="chips" aria-live="polite"><span class="chip" id="chip-m"></span><span class="chip" id="chip-l"></span></div>' +
+        '<div class="specimen"><p id="spec">Gute Typografie fällt kaum auf. Der Text lässt sich mühelos lesen, das Auge findet am Zeilenende sicher in die nächste Zeile zurück, und die Seite wirkt ruhig. Ist die Zeile zu lang, verliert man beim Zurückspringen die Orientierung. Ist sie zu kurz, zerhackt der Text jeden Gedanken. Auch der Zeilenabstand spielt mit: Zu eng wirkt der Block dunkel und schwer, zu weit zerfällt er in einzelne Streifen.</p></div>' +
+        '<p class="demo-note" id="typo-note"></p></div>',
+      init: function (root) {
+        var m = $('#measure', root), l = $('#lead', root), mo = $('#m-out', root), lo = $('#l-out', root);
+        var cm = $('#chip-m', root), cl = $('#chip-l', root), sp = $('#spec', root), box = $('.specimen', root), note = $('#typo-note', root);
+        var cw = 7.8;
+        var upd = function () {
+          var zm = +m.value, zl = +l.value;
+          mo.textContent = zm;
+          lo.textContent = zl;
+          sp.style.width = (zm * cw) + 'px';
+          sp.style.lineHeight = String(zl / 100);
+          chip(cm, zm < 45 ? ['no', '✕ Zeile zu kurz'] : zm > 75 ? ['no', '✕ Zeile zu lang'] : ['ok', '✓ Zeilenlänge passt']);
+          chip(cl, zl < 120 ? ['no', '✕ Zeilenabstand zu eng'] : zl > 140 ? ['no', '✕ Zeilenabstand zu weit'] : ['ok', '✓ Zeilenabstand passt']);
+        };
+        var measure = function () {
+          try {
+            var c = document.createElement('canvas').getContext('2d');
+            c.font = '400 15px Archivo, Arial, sans-serif';
+            var t = sp.textContent, w = c.measureText(t).width / t.length;
+            if (w > 3 && w < 20) cw = w;
+          } catch (e) {}
+          var fit = Math.floor(Math.max(120, box.clientWidth - 32) / cw);
+          m.max = String(Math.max(25, Math.min(110, fit)));
+          if (+m.value > +m.max) m.value = m.max;
+          note.textContent = fit < 80
+            ? 'Dein Bildschirm fasst etwa ' + fit + ' Zeichen pro Zeile. Für längere Zeilen: Gerät drehen.'
+            : 'Lies den Text bei verschiedenen Einstellungen. Wo ermüdest du?';
+          upd();
+        };
+        var onr = function () {
+          if (!document.body.contains(m)) { window.removeEventListener('resize', onr); return; }
+          measure();
+        };
+        m.oninput = upd;
+        l.oninput = upd;
+        window.addEventListener('resize', onr);
+        measure();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      }
+    },
+    kontrast: {
+      title: 'Kontrast prüfen', hint: 'Wähle zwei Farben oder tippe ein Beispiel an.',
+      html: '<div class="demo">' +
+        '<div class="pair"><label for="fg">Textfarbe</label><input type="color" id="fg" value="#767676">' +
+        '<label for="bg">Hintergrund</label><input type="color" id="bg" value="#ffffff"></div>' +
+        '<div class="tabs" id="presets" role="group" aria-label="Beispiele">' +
+        '<button class="tab" data-fg="#767676" data-bg="#ffffff">Grau auf Weiß</button>' +
+        '<button class="tab" data-fg="#ffffff" data-bg="#f2c200">Weiß auf Gelb</button>' +
+        '<button class="tab" data-fg="#111111" data-bg="#ffd400">Schwarz auf Gelb</button>' +
+        '<button class="tab" data-fg="#d4006c" data-bg="#0097d6">Magenta auf Cyan</button></div>' +
+        '<div class="sample" id="sample"><strong>Ohne Kontrast liest keiner mit.</strong><span>Kleiner Text darunter zum Prüfen.</span></div>' +
+        '<p class="big-num" id="ratio" aria-live="polite"></p>' +
+        '<div class="chips"><span class="chip" id="c-normal"></span><span class="chip" id="c-large"></span></div></div>',
+      init: function (root) {
+        var fg = $('#fg', root), bg = $('#bg', root), s = $('#sample', root), r = $('#ratio', root);
+        var cn = $('#c-normal', root), cl = $('#c-large', root);
+        var lum = function (h) {
+          var v = [1, 3, 5].map(function (i) {
+            var c = parseInt(h.slice(i, i + 2), 16) / 255;
+            return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+        };
+        var upd = function () {
+          s.style.color = fg.value;
+          s.style.background = bg.value;
+          var a = lum(fg.value), b = lum(bg.value);
+          var cr = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+          r.textContent = cr.toFixed(2).replace('.', ',') + ' : 1';
+          chip(cn, cr >= 4.5 ? ['ok', '✓ Normaler Text (4,5)'] : ['no', '✕ Normaler Text (4,5)']);
+          chip(cl, cr >= 3 ? ['ok', '✓ Große Schrift (3)'] : ['no', '✕ Große Schrift (3)']);
+        };
+        fg.oninput = upd;
+        bg.oninput = upd;
+        $$('#presets .tab', root).forEach(function (b) {
+          b.onclick = function () { fg.value = b.dataset.fg; bg.value = b.dataset.bg; upd(); };
+        });
+        upd();
+      }
+    },
+    bleed: {
+      title: 'Beschnitt ausprobieren', hint: 'Ziehe den Regler. Die Schneidemaschine sitzt 2 mm daneben.',
+      html: '<div class="demo bleed" style="--b:0px">' +
+        '<div class="ctl"><label for="bl">Beschnitt: <output id="bl-out">0</output> mm</label>' +
+        '<input type="range" id="bl" min="0" max="5" step="0.5" value="0"></div>' +
+        '<div class="bleed-views">' +
+        '<figure><div class="sheetwrap">' +
+        '<div class="rect"><div class="art">Siebdruck</div></div><div class="trimline"></div>' +
+        '<svg class="marks" viewBox="0 0 210 270" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 30H12M30 0V12M198 30H210M180 0V12M0 240H12M30 258V270M198 240H210M180 258V270"/></svg>' +
+        '</div><figcaption>Druckbogen mit Schnittmarken</figcaption></figure>' +
+        '<figure><div class="piece"><div class="rect"><div class="art">Siebdruck</div></div></div>' +
+        '<figcaption>Geschnitten, 2 mm daneben</figcaption></figure></div>' +
+        '<p class="demo-note" id="bl-note" aria-live="polite"></p></div>',
+      init: function (root) {
+        var el = $('.bleed', root), r = $('#bl', root), out = $('#bl-out', root), note = $('#bl-note', root);
+        var upd = function () {
+          var v = +r.value;
+          out.textContent = String(v).replace('.', ',');
+          el.style.setProperty('--b', (v * 3) + 'px');
+          note.textContent = v < 2 ? 'Weißer Rand am Schnitt. Eine Schneidemaschine trifft nie auf den Zehntelmillimeter.'
+            : v < 3 ? 'Knapp. Plane lieber den Standard ein: 3 mm.'
+            : 'Sicher. 3 mm sind der Standard für randabfallende Elemente.';
+        };
+        r.oninput = upd;
+        upd();
+      }
+    }
+  };
+
+  /* Ablauf */
+  var run = null;
+
+  function buildSteps(m) {
+    var s = [];
+    m.lessons.forEach(function (L, i) { s.push({ t: 'lesson', L: L, i: i }); });
+    s.push({ t: 'demo' });
+    m.qs.forEach(function (q, i) { s.push({ t: 'quiz', q: q, i: i, order: shuffle([0, 1, 2, 3]) }); });
+    s.push({ t: 'result' });
+    return s;
+  }
+
+  function startMod(m) {
+    run = { kind: 'mod', m: m, title: m.title, steps: buildSteps(m), i: 0, score: 0, wrong: [], qCount: m.qs.length, saved: false };
+    draw();
+  }
+
+  function startExam() {
+    var all = [];
+    MODS.forEach(function (m) { m.qs.forEach(function (q) { all.push({ q: q, mod: m }); }); });
+    var pick = shuffle(all).slice(0, 10);
+    var steps = pick.map(function (x, i) { return { t: 'quiz', q: x.q, i: i, mod: x.mod, order: shuffle([0, 1, 2, 3]) }; });
+    steps.push({ t: 'result' });
+    run = { kind: 'exam', m: null, title: 'Prüfungsrunde', steps: steps, i: 0, score: 0, wrong: [], qCount: pick.length, saved: false };
+    draw();
+  }
+
+  function saveResult() {
+    if (run.saved) return;
+    run.saved = true;
+    if (run.kind === 'mod') {
+      var p = P.mods[run.m.id] || {};
+      P.mods[run.m.id] = { done: true, best: Math.max(p.best || 0, run.score), total: run.qCount };
+    } else {
+      var q = P.exam || {};
+      P.exam = { best: Math.max(q.best || 0, run.score), total: run.qCount };
+    }
+    save();
+  }
+
+  function nav(prev) {
+    return '<div class="actions">' + (prev ? '<button class="btn ghost" data-act="prev">Zurück</button>' : '') +
+      '<button class="btn" data-act="next">Weiter</button></div>';
+  }
+
+  function stepHTML(st) {
+    var m = run.m, h;
+    if (st.t === 'lesson') {
+      return '<section class="step"><p class="mono">Karte ' + (st.i + 1) + ' von ' + m.lessons.length + '</p>' +
+        '<h2>' + esc(st.L.h) + '</h2><p class="lead">' + esc(st.L.p) + '</p>' +
+        (st.L.k ? '<p class="merke"><span class="mono">Merke</span><span>' + esc(st.L.k) + '</span></p>' : '') +
+        nav(run.i > 0) + '</section>';
+    }
+    if (st.t === 'demo') {
+      var d = DEMOS[m.demo];
+      return '<section class="step"><p class="mono">Ausprobieren</p><h2>' + esc(d.title) + '</h2>' +
+        '<p class="lead">' + esc(d.hint) + '</p><div id="demo-root">' + d.html + '</div>' + nav(true) + '</section>';
+    }
+    if (st.t === 'quiz') {
+      var label = (st.mod ? 'Aus: ' + esc(st.mod.title) + ' · ' : '') + 'Frage ' + (st.i + 1) + ' von ' + run.qCount;
+      var opts = st.order.map(function (oi, k) {
+        return '<button class="opt" data-oi="' + oi + '"><span class="key">' + 'ABCD'.charAt(k) + '</span><span>' + esc(st.q.a[oi]) + '</span></button>';
+      }).join('');
+      return '<section class="step"><p class="mono">' + label + '</p><h2 class="q">' + esc(st.q.q) + '</h2>' +
+        '<div class="opts">' + opts + '</div><div class="fb" id="fb" aria-live="polite"></div><div class="actions" id="qa"></div></section>';
+    }
+    /* result */
+    saveResult();
+    var pct = run.score / run.qCount;
+    var msg = pct === 1 ? 'Alles richtig.' : pct >= 0.7 ? 'Solide. Fast da.' : pct >= 0.4 ? 'Ein Teil sitzt schon.' : 'Lies die Karten noch einmal kurz durch.';
+    var review = '';
+    if (run.wrong.length) {
+      review = '<h3 class="sub">Das nochmal ansehen</h3><ul class="review">' + run.wrong.map(function (w) {
+        return '<li><span class="mono"><a href="#m-' + w.mod.id + '">' + esc(w.mod.title) + '</a></span><strong>' + esc(w.q) + '</strong><span>Richtig: ' + esc(w.a) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    var next = '';
+    if (run.kind === 'mod') {
+      var idx = MODS.indexOf(run.m), n = MODS[idx + 1];
+      next = n ? '<a class="btn" href="#m-' + n.id + '">Weiter: ' + esc(n.title) + '</a>' : '<a class="btn" href="#pruefung">Zur Prüfungsrunde</a>';
+    } else {
+      next = '<a class="btn" href="#start">Zur Übersicht</a>';
+    }
+    return '<section class="step"><p class="mono">' + (run.kind === 'exam' ? 'Prüfungsrunde' : esc(run.title)) + '</p>' +
+      '<h2>' + msg + '</h2><p class="score">' + run.score + '<span>/' + run.qCount + '</span></p>' + review +
+      '<div class="actions">' + next + '<button class="btn ghost" data-act="again">Nochmal</button>' +
+      (run.kind === 'mod' ? '<a class="btn ghost" href="#start">Übersicht</a>' : '') + '</div></section>';
+  }
+
+  function bindActs() {
+    $$('[data-act]').forEach(function (b) { b.onclick = act; });
+  }
+
+  function act(e) {
+    var a = e.currentTarget.dataset.act;
+    if (a === 'next') { run.i++; draw(); }
+    else if (a === 'prev') { run.i--; draw(); }
+    else if (a === 'again') { if (run.kind === 'exam') startExam(); else startMod(run.m); }
+  }
+
+  function bindQuiz(st) {
+    var opts = $$('.opt'), fb = $('#fb'), qa = $('#qa');
+    opts.forEach(function (b) {
+      b.onclick = function () {
+        if (st.done) return;
+        st.done = true;
+        var ok = +b.dataset.oi === st.q.c;
+        $('.opts').dataset.locked = '1';
+        opts.forEach(function (o) { if (+o.dataset.oi === st.q.c) o.classList.add('right'); });
+        if (!ok) b.classList.add('wrong');
+        if (ok) run.score++; else run.wrong.push({ q: st.q.q, a: st.q.a[st.q.c], mod: st.mod || run.m });
+        fb.className = 'fb show ' + (ok ? 'good' : 'bad');
+        fb.innerHTML = '<strong>' + (ok ? '✓ Richtig' : '✕ Nicht ganz') + '</strong><span>' +
+          (ok ? '' : 'Richtig ist: ' + esc(st.q.a[st.q.c]) + '. ') + esc(st.q.e) + '</span>';
+        var last = run.steps[run.i + 1].t === 'result';
+        qa.innerHTML = '<button class="btn" data-act="next">' + (last ? 'Ergebnis ansehen' : 'Weiter') + '</button>';
+        bindActs();
+        $('[data-act="next"]').focus();
+      };
+    });
+  }
+
+  function draw() {
+    var st = run.steps[run.i], last = run.steps.length - 1;
+    var sw = run.m ? 'var(' + run.m.sw + ')' : 'var(--accent)';
+    var html = '<nav class="topbar"><a class="back" href="#start">← Übersicht</a><span class="mono">' + esc(run.title) + '</span></nav>';
+    if (st.t !== 'result') {
+      html += '<div class="steps" style="--sw:' + sw + '" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="' + last + '" aria-valuenow="' + run.i + '">' +
+        run.steps.slice(0, last).map(function (s, k) { return '<i class="' + (k < run.i ? 'done' : k === run.i ? 'now' : '') + '"></i>'; }).join('') + '</div>';
+    }
+    html += stepHTML(st);
+    app.innerHTML = html;
+    bindActs();
+    if (st.t === 'quiz') bindQuiz(st);
+    if (st.t === 'demo') DEMOS[run.m.demo].init($('#demo-root'));
+    window.scrollTo(0, 0);
+    var h = $('.step h2');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function home() {
+    run = null;
+    var doneN = MODS.filter(function (m) { return P.mods[m.id] && P.mods[m.id].done; }).length;
+    var strip = MODS.map(function (m) {
+      var on = P.mods[m.id] && P.mods[m.id].done;
+      return '<i class="sw' + (on ? ' on' : '') + '" style="--c:var(' + m.sw + ')"></i>';
+    }).join('');
+    var cards = MODS.map(function (m) {
+      var p = P.mods[m.id], done = p && p.done;
+      return '<li><a class="card" href="#m-' + m.id + '"><div class="card-head"><span class="sw-mark" style="--c:var(' + m.sw + ')"></span>' +
+        '<span class="status' + (done ? ' ok' : '') + '">' + (done ? '✓ Bestwert ' + p.best + '/' + p.total : 'Offen') + '</span></div>' +
+        '<h3>' + esc(m.title) + '</h3><p>' + esc(m.intro) + '</p>' +
+        '<span class="mono">' + m.lessons.length + ' Karten · Demo · ' + m.qs.length + ' Fragen · ca. 3 Min</span></a></li>';
+    }).join('');
+    var ex = P.exam;
+    app.innerHTML =
+      '<header class="hero"><div class="hero-top"><span class="mono">Mediengestalter/in · Prüfungsvorbereitung</span><span class="reg" aria-hidden="true"></span></div>' +
+      '<h1>Gestaltungs&shy;regeln</h1>' +
+      '<p class="lede">Sechs Module, je etwa drei Minuten. Erst lesen, dann ausprobieren, dann üben.</p></header>' +
+      '<section aria-label="Fortschritt"><div class="strip" role="img" aria-label="' + doneN + ' von ' + MODS.length + ' Modulen geschafft">' + strip + '</div>' +
+      '<p class="mono strip-cap">' + doneN + ' von ' + MODS.length + ' Modulen geschafft</p></section>' +
+      '<h2 class="sr">Module</h2><ul class="cards">' + cards + '</ul>' +
+      '<a class="exam" href="#pruefung"><div><h3>Prüfungsrunde</h3><span class="mono">10 Fragen quer durch alle Module' + (ex ? ' · Bestwert ' + ex.best + '/' + ex.total : '') + '</span></div><span class="go">Starten</span></a>' +
+      '<footer class="foot"><p class="mono">Dein Fortschritt bleibt in diesem Browser gespeichert.</p><div id="reset-area"><button class="linkbtn" id="reset">Fortschritt löschen</button></div></footer>';
+    $('#reset').onclick = function () {
+      var area = $('#reset-area');
+      area.innerHTML = '<span class="mono">Alles löschen?</span> <button class="linkbtn" id="yes">Ja, löschen</button><button class="linkbtn" id="no">Abbrechen</button>';
+      $('#yes').onclick = function () { P = { mods: {} }; save(); home(); };
+      $('#no').onclick = home;
+    };
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    var h = (location.hash || '#start').slice(1);
+    if (h === 'pruefung') { startExam(); return; }
+    if (h.indexOf('m-') === 0) {
+      var m = MODS.filter(function (x) { return 'm-' + x.id === h; })[0];
+      if (m) { startMod(m); return; }
+    }
+    home();
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
